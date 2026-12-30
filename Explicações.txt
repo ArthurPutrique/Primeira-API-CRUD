@@ -1,0 +1,139 @@
+ANOTAÇÕES — JAVASCRIPT E REST API
+=================================
+
+Este arquivo reúne alguns métodos e recursos usados no projeto para trabalhar
+com usuários em uma API feita com Node.js e Express.
+
+1. MÉTODO find()
+----------------
+
+Código:
+
+const usuario = usuarios.find(
+    usuario => usuario.id === id
+);
+
+Para que serve?
+Procura e retorna o primeiro usuário que corresponde à condição informada.
+
+Entendendo o código:
+- usuarios: array onde a busca será realizada.
+- find(): método que procura o primeiro elemento que atende à condição.
+- usuario.id: acessa o ID de cada usuário durante a busca.
+- === id: verifica se o ID do usuário é exatamente igual ao ID procurado.
+
+Importante:
+Se nenhum usuário corresponder à condição, find() retorna undefined.
+O método find() não altera o array original.
+
+
+2. MÉTODO filter() — DELETE
+---------------------------
+
+Código:
+
+app.delete("/usuarios/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    usuarios = usuarios.filter(
+        usuario => usuario.id !== id
+    );
+
+    res.json({ mensagem: "Usuário removido!" });
+});
+
+Para que serve?
+Remove da lista o usuário que possui o ID informado na URL.
+
+Entendendo o código:
+- app.delete(): cria uma rota HTTP DELETE, normalmente usada para excluir dados.
+- "/usuarios/:id": define uma rota com um parâmetro dinâmico chamado id.
+- req.params.id: acessa o ID recebido pela URL.
+- Number(): converte o valor recebido, que é texto, para número.
+- filter(): cria um novo array mantendo os usuários cujo ID é diferente do informado.
+- usuarios =: guarda o novo array na variável usuarios.
+- res.json(): envia uma resposta em formato JSON.
+
+Importante:
+filter() não apaga diretamente um item do array original. Ele cria um novo array.
+Neste exemplo, esse novo array substitui o conteúdo referenciado pela variável usuarios.
+
+Atenção:
+Do jeito que a rota está escrita, ela retorna a mensagem de sucesso mesmo se
+nenhum usuário com aquele ID existir. Em um projeto mais completo, é interessante
+verificar se o usuário foi encontrado antes de confirmar a remoção.
+
+
+3. PARÂMETROS DE ROTA — GET
+---------------------------
+
+Código:
+
+app.get("/usuarios/:id", (req, res) => {
+    const id = req.params.id;
+
+    res.json({ id: id });
+});
+
+Para que serve?
+Permite receber um valor dinâmico diretamente pela URL.
+
+Entendendo o código:
+- app.get(): cria uma rota HTTP GET, normalmente usada para consultar dados.
+- "/usuarios/:id": define uma rota com um parâmetro chamado id.
+- :id: representa o espaço dinâmico na URL.
+- req.params.id: acessa o valor recebido nesse espaço.
+- res.json(): envia o resultado em formato JSON.
+
+Exemplo:
+Se a URL acessada for:
+
+http://localhost:3000/usuarios/10
+
+O valor de req.params.id será "10" (uma string).
+
+Resposta:
+
+{
+    "id": "10"
+}
+
+Importante:
+O valor recebido por req.params é texto (string). Se precisar trabalhar com
+ele como número, use Number():
+
+const id = Number(req.params.id);
+
+
+RESUMO DOS MÉTODOS E RECURSOS
+-----------------------------
+
+find()
+Procura e retorna o primeiro elemento que atende à condição.
+Se não encontrar, retorna undefined.
+
+filter()
+Cria um novo array contendo somente os elementos que atendem à condição.
+
+map()
+Cria um novo array transformando cada elemento do array original.
+
+Number()
+Converte um valor para número.
+
+req.params
+Acessa os parâmetros dinâmicos definidos na rota, como :id.
+
+res.json()
+Envia uma resposta no formato JSON.
+
+
+DICA DE ESTUDO
+--------------
+
+Não tente apenas decorar os códigos. Procure entender o que cada método faz,
+qual problema ele resolve e por que está sendo utilizado.
+
+Uma boa forma de praticar é alterar os exemplos, testar diferentes IDs e observar
+as respostas da API. Assim, você aprende a construir suas próprias rotas sem
+depender de copiar e colar códigos.
